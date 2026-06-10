@@ -21,10 +21,10 @@ const labels = {
     quote: "Darmowa wycena",
     call: "Zadzwoń teraz",
     stats: {
-      experience: "lat doświadczenia",
-      projects: "zrealizowanych projektów",
-      satisfaction: "satysfakcji klientów",
-      response: "czas odpowiedzi",
+      experience: "lokalizacja",
+      projects: "specjalizacja",
+      satisfaction: "wycena",
+      response: "kontakt",
       area: "obszar działania"
     },
     sections: {
@@ -60,10 +60,10 @@ const labels = {
     quote: "Get Free Quote",
     call: "Call Now",
     stats: {
-      experience: "years of experience",
-      projects: "completed projects",
-      satisfaction: "customer satisfaction",
-      response: "response time",
+      experience: "location",
+      projects: "specialty",
+      satisfaction: "estimate",
+      response: "contact",
       area: "service area"
     },
     sections: {
@@ -145,13 +145,21 @@ function Seo({ language }: { language: Language }) {
         longitude: company.coordinates.longitude
       },
       areaServed: company.serviceArea.cities,
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: company.overallRating,
-        reviewCount: company.reviewCount
-      },
-      openingHours: company.openingHours.map((item) => `${t(item.day, "en").slice(0, 2)} ${item.hours}`),
-      serviceType: company.services.map((service) => t(service.name, language))
+      serviceType: company.services.map((service) => t(service.name, language)),
+      ...(company.reviewCount > 0
+        ? {
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: company.overallRating,
+              reviewCount: company.reviewCount
+            }
+          }
+        : {}),
+      ...(company.openingHours.every((item) => /^\d{2}:\d{2}/.test(t(item.hours, "en")))
+        ? {
+            openingHours: company.openingHours.map((item) => `${t(item.day, "en").slice(0, 2)} ${t(item.hours, "en")}`)
+          }
+        : {})
     }),
     [language]
   );
@@ -195,6 +203,10 @@ export default function App() {
 
   function submitQuote(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!contactEmail) {
+      window.location.href = company.googleMapsLink;
+      return;
+    }
     const form = new FormData(event.currentTarget);
     const subject = encodeURIComponent(`${l.quote} - ${company.companyName}`);
     const body = encodeURIComponent(
@@ -218,7 +230,7 @@ export default function App() {
           <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
             <a href="#top" className="flex items-center gap-3" aria-label={company.companyName}>
               <span className="grid h-10 w-10 place-items-center rounded-md bg-white text-lg font-black text-ink">
-                oA
+                ML
               </span>
               <span>
                 <span className="block text-base font-bold">{company.companyName}</span>
@@ -260,10 +272,17 @@ export default function App() {
             <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/78 to-ink/35" />
             <div className="mx-auto grid min-h-[calc(92vh-6rem)] max-w-7xl items-center px-4 pb-12 sm:px-6 lg:px-8">
               <div className="max-w-3xl">
-                <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm text-slate-100 backdrop-blur">
-                  <Stars rating={company.overallRating} label={l.rating} />
-                  <span>{company.overallRating} / {company.reviewCount} {l.reviews}</span>
-                </div>
+                {company.reviewCount > 0 ? (
+                  <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm text-slate-100 backdrop-blur">
+                    <Stars rating={company.overallRating} label={l.rating} />
+                    <span>{company.overallRating} / {company.reviewCount} {l.reviews}</span>
+                  </div>
+                ) : (
+                  <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm text-slate-100 backdrop-blur">
+                    <MapPin className="h-4 w-4 text-blue-200" />
+                    <span>{company.address.city} - {language === "pl" ? "generalny wykonawca" : "general contractor"}</span>
+                  </div>
+                )}
                 <p className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-blue-200">{t(company.slogan, language)}</p>
                 <h1 className="max-w-4xl text-4xl font-black leading-tight sm:text-5xl lg:text-6xl">{t(company.headline, language)}</h1>
                 <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-100 sm:text-xl">{t(company.subheadline, language)}</p>
@@ -380,16 +399,29 @@ export default function App() {
             </div>
           </Section>
 
-          <Section id="reviews" eyebrow={l.sections.reviews} title={`${company.overallRating}/5 ${l.rating} - ${company.reviewCount} ${l.reviews}`} muted>
-            <div className="grid gap-5 lg:grid-cols-3">
-              {company.reviews.map((review) => (
-                <figure key={review.customerName} className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
-                  <Stars rating={review.rating} label={l.rating} />
-                  <blockquote className="mt-5 text-base leading-7 text-steel">"{t(review.text, language)}"</blockquote>
-                  <figcaption className="mt-5 font-bold text-ink">{review.customerName}</figcaption>
-                </figure>
-              ))}
-            </div>
+          <Section id="reviews" eyebrow={l.sections.reviews} title={company.reviewCount > 0 ? `${company.overallRating}/5 ${l.rating} - ${company.reviewCount} ${l.reviews}` : language === "pl" ? "Profil firmy w Google Maps" : "Company profile on Google Maps"} muted>
+            {company.reviews.length > 0 ? (
+              <div className="grid gap-5 lg:grid-cols-3">
+                {company.reviews.map((review) => (
+                  <figure key={review.customerName} className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
+                    <Stars rating={review.rating} label={l.rating} />
+                    <blockquote className="mt-5 text-base leading-7 text-steel">"{t(review.text, language)}"</blockquote>
+                    <figcaption className="mt-5 font-bold text-ink">{review.customerName}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            ) : (
+              <div className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
+                <p className="text-base leading-7 text-steel">
+                  {language === "pl"
+                    ? "Aktualne informacje o firmie, lokalizacji i kontakcie znajdziesz w profilu Google Maps."
+                    : "Current company, location and contact information is available in the Google Maps profile."}
+                </p>
+                <a href={company.googleMapsLink} target="_blank" rel="noreferrer" className="btn btn-dark mt-5">
+                  {l.openMaps}<ExternalLink className="h-4 w-4" />
+                </a>
+              </div>
+            )}
           </Section>
 
           <Section eyebrow={l.sections.area} title={t(company.serviceArea.summary, language)}>
@@ -411,14 +443,14 @@ export default function App() {
               <div className="space-y-4 rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
                 <ContactLine icon={<MapPin />} label={`${company.address.street}, ${company.address.postalCode} ${company.address.city}`} />
                 <ContactLine icon={<Phone />} label={company.phone} href={company.ctaLinks.phone} />
-                <ContactLine icon={<Mail />} label={company.email} href={company.ctaLinks.email} />
+                {company.email && <ContactLine icon={<Mail />} label={company.email} href={company.ctaLinks.email} />}
                 <div className="pt-4">
                   <h3 className="mb-3 font-bold"><Clock className="mr-2 inline h-5 w-5 text-accent" />{language === "pl" ? "Godziny otwarcia" : "Opening hours"}</h3>
                   <div className="space-y-2">
                     {company.openingHours.map((item) => (
                       <div key={t(item.day, language)} className="flex justify-between gap-4 text-sm text-steel">
                         <span>{t(item.day, language)}</span>
-                        <span className="font-semibold text-ink">{item.hours}</span>
+                        <span className="font-semibold text-ink">{t(item.hours, language)}</span>
                       </div>
                     ))}
                   </div>
@@ -437,7 +469,13 @@ export default function App() {
                     <textarea name="message" required rows={6} className="form-field resize-y" />
                   </label>
                 </div>
-                <p className="mt-4 text-sm text-steel">{l.form.note}</p>
+                <p className="mt-4 text-sm text-steel">
+                  {contactEmail
+                    ? l.form.note
+                    : language === "pl"
+                      ? "Formularz otworzy profil firmy w Google Maps. Najszybszy kontakt: telefon."
+                      : "The form opens the company profile in Google Maps. The fastest contact method is phone."}
+                </p>
                 <button className="btn btn-primary mt-5" type="submit">{l.form.submit}<ArrowRight className="h-4 w-4" /></button>
               </form>
             </div>
@@ -468,7 +506,7 @@ export default function App() {
               <h3 className="font-bold">{l.sections.contact}</h3>
               <p className="mt-3 text-sm text-slate-300">{company.address.street}, {company.address.city}</p>
               <p className="mt-2 text-sm text-slate-300">{company.phone}</p>
-              <p className="mt-2 text-sm text-slate-300">{company.email}</p>
+              {company.email && <p className="mt-2 text-sm text-slate-300">{company.email}</p>}
             </div>
             <div>
               <h3 className="font-bold">{l.stats.area}</h3>

@@ -47,7 +47,7 @@ export type CompanyData = {
   };
   openingHours: Array<{
     day: LocalizedString;
-    hours: string;
+    hours: LocalizedString;
   }>;
   serviceArea: {
     summary: LocalizedString;
@@ -123,158 +123,159 @@ export type CompanyData = {
   };
 };
 
+const googleMapsLink =
+  "https://www.google.com/maps/place/Mykhailo+Lekh+Us%C5%82ugi+Remontowe/@54.3484789,18.6093018,13.5z/data=!4m6!3m5!1s0x46fd734d73af4a1b:0x95b180ad28423a6c!8m2!3d54.3405301!4d18.6156863!16s%2Fg%2F11vm0yj56n?entry=ttu&g_ep=EgoyMDI2MDYwMy4xIKXMDSoASAFQAw%3D%3D";
+
 // Adaptation guide:
 // To create a website for another renovation company, change the values in this file only.
 // Update company identity, contact details, Google Maps URLs, ratings/reviews, service areas,
 // services, images, pricing notes, guarantees, FAQs, and SEO copy below.
 export const company: CompanyData = {
-  companyName: "odAdoZ",
-  legalName:
-    "odAdoZ - Remonty PRUSZCZ GDAŃSKI Remont Mieszkania Domu, Malowanie Mieszkania Domu, Układanie Płytek Paneli",
+  companyName: "Mykhailo Lekh Usługi Remontowe",
+  legalName: "Mykhailo Lekh Usługi Remontowe",
   slogan: {
-    pl: "Remonty mieszkań i domów w Pruszczu Gdańskim",
-    en: "Apartment and house renovations in Pruszcz Gdański"
+    pl: "Usługi remontowe i wykończeniowe w Gdańsku",
+    en: "Renovation and finishing services in Gdańsk"
   },
   headline: {
-    pl: "Profesjonalne remonty wykonane dokładnie, czysto i terminowo",
-    en: "Professional renovations delivered with precision, cleanliness and care"
+    pl: "Solidne remonty mieszkań, domów i lokali w Gdańsku",
+    en: "Reliable renovations for apartments, houses and premises in Gdańsk"
   },
   subheadline: {
-    pl: "Kompleksowe prace remontowe, malowanie, płytki, panele i wykończenia wnętrz dla właścicieli mieszkań, domów oraz inwestorów.",
-    en: "Complete renovation work, painting, tiling, flooring and interior finishing for homeowners, apartment owners and investors."
+    pl: "Generalny wykonawca prac remontowych: malowanie, płytki, podłogi, łazienki, kuchnie, zabudowy GK i kompleksowe wykończenia wnętrz.",
+    en: "General contractor for renovation work: painting, tiling, flooring, bathrooms, kitchens, drywall and complete interior finishing."
   },
   description: {
-    pl: "odAdoZ realizuje remonty mieszkań i domów w Pruszczu Gdańskim oraz okolicach. Firma specjalizuje się w malowaniu, układaniu płytek i paneli, wykończeniach oraz dobrze zaplanowanych pracach remontowych.",
-    en: "odAdoZ provides apartment and house renovations in Pruszcz Gdański and nearby areas, specializing in painting, tile installation, flooring, finishing work and well-managed renovation projects."
+    pl: "Mykhailo Lekh Usługi Remontowe to firma remontowa z Gdańska, świadcząca usługi dla klientów prywatnych i inwestorów. Firma pomaga w odświeżaniu, modernizacji oraz kompleksowym wykańczaniu mieszkań, domów i lokali.",
+    en: "Mykhailo Lekh Usługi Remontowe is a renovation company based in Gdańsk, serving private clients and property investors. The company helps refresh, modernize and fully finish apartments, houses and premises."
   },
   mission: {
-    pl: "Pomagamy zamieniać mieszkania i domy w funkcjonalne, estetyczne przestrzenie, które są gotowe do codziennego życia lub wynajmu.",
-    en: "We help turn apartments and houses into functional, polished spaces ready for everyday living or rental."
+    pl: "Tworzymy wnętrza gotowe do wygodnego życia, wynajmu lub prowadzenia działalności.",
+    en: "We create interiors ready for comfortable living, rental or business use."
   },
   approach: {
-    pl: "Każdy projekt zaczynamy od rozmowy, oględzin i uczciwej wyceny. Pracujemy z dbałością o detale, porządek na miejscu i stały kontakt z klientem.",
-    en: "Every project starts with a conversation, site visit and transparent estimate. We work with attention to detail, a tidy job site and consistent communication."
+    pl: "Zakres prac ustalamy jasno przed rozpoczęciem realizacji. Stawiamy na dokładność, praktyczne doradztwo, porządek na miejscu i sprawny kontakt z klientem.",
+    en: "The scope of work is agreed clearly before the project begins. We focus on precision, practical advice, site cleanliness and efficient client communication."
   },
-  yearsOfExperience: "10+",
-  completedProjects: "250+",
-  customerSatisfaction: "98%",
+  yearsOfExperience: "Gdańsk",
+  completedProjects: "Remonty",
+  customerSatisfaction: "Po ustaleniu zakresu",
   responseTime: {
-    pl: "do 24h",
-    en: "within 24h"
+    pl: "kontakt telefoniczny",
+    en: "phone contact"
   },
-  overallRating: 4.9,
-  reviewCount: 52,
-  phone: "+48 507 899 942",
-  email: "kontakt@odadoz.pl",
+  overallRating: 0,
+  reviewCount: 0,
+  phone: "+48 883 703 786",
+  email: "",
   address: {
-    street: "Wojska Polskiego 22",
-    city: "Pruszcz Gdański",
-    postalCode: "83-000",
+    street: "Marcina Dragana 20C/28",
+    city: "Gdańsk",
+    postalCode: "80-809",
     region: "Pomorskie",
     country: "Polska"
   },
   coordinates: {
-    latitude: 54.2594494,
-    longitude: 18.633239
+    latitude: 54.3405301,
+    longitude: 18.6156863
   },
   openingHours: [
-    { day: { pl: "Poniedziałek", en: "Monday" }, hours: "08:00-20:00" },
-    { day: { pl: "Wtorek", en: "Tuesday" }, hours: "08:00-20:00" },
-    { day: { pl: "Środa", en: "Wednesday" }, hours: "08:00-20:00" },
-    { day: { pl: "Czwartek", en: "Thursday" }, hours: "08:00-20:00" },
-    { day: { pl: "Piątek", en: "Friday" }, hours: "08:00-20:00" },
-    { day: { pl: "Sobota", en: "Saturday" }, hours: "08:00-18:00" },
-    { day: { pl: "Niedziela", en: "Sunday" }, hours: "Zamknięte / Closed" }
+    { day: { pl: "Poniedziałek", en: "Monday" }, hours: { pl: "Po uzgodnieniu", en: "By appointment" } },
+    { day: { pl: "Wtorek", en: "Tuesday" }, hours: { pl: "Po uzgodnieniu", en: "By appointment" } },
+    { day: { pl: "Środa", en: "Wednesday" }, hours: { pl: "Po uzgodnieniu", en: "By appointment" } },
+    { day: { pl: "Czwartek", en: "Thursday" }, hours: { pl: "Po uzgodnieniu", en: "By appointment" } },
+    { day: { pl: "Piątek", en: "Friday" }, hours: { pl: "Po uzgodnieniu", en: "By appointment" } },
+    { day: { pl: "Sobota", en: "Saturday" }, hours: { pl: "Po uzgodnieniu", en: "By appointment" } },
+    { day: { pl: "Niedziela", en: "Sunday" }, hours: { pl: "Po uzgodnieniu", en: "By appointment" } }
   ],
   serviceArea: {
     summary: {
-      pl: "Obsługujemy Pruszcz Gdański, Gdańsk i okoliczne miejscowości na terenie województwa pomorskiego.",
-      en: "We serve Pruszcz Gdański, Gdańsk and surrounding towns across the Pomeranian region."
+      pl: "Obsługujemy Gdańsk oraz okoliczne miejscowości na terenie Trójmiasta i województwa pomorskiego.",
+      en: "We serve Gdańsk and nearby towns across the Tri-City area and the Pomeranian region."
     },
     cities: [
-      "Pruszcz Gdański",
       "Gdańsk",
+      "Chełm",
+      "Ujeścisko",
+      "Wrzeszcz",
+      "Oliwa",
+      "Sopot",
+      "Gdynia",
+      "Pruszcz Gdański",
       "Straszyn",
-      "Borkowo",
-      "Rotmanka",
-      "Łęgowo",
-      "Cieplewo",
-      "Tczew",
-      "Kolbudy",
       "Trójmiasto"
     ]
   },
-  googleMapsLink:
-    "https://www.google.com/maps/place/odAdoZ+-+Remonty+PRUSZCZ+GDA%C5%83SKI+Remont+Mieszkania+Domu,+Malowanie+Mieszkania+Domu,+Uk%C5%82adanie+P%C5%82ytek+Paneli/@54.2594494,18.633239,17z",
+  googleMapsLink,
   googleMapsEmbedUrl:
-    "https://www.google.com/maps?q=Wojska%20Polskiego%2022%2C%2083-000%20Pruszcz%20Gda%C5%84ski&output=embed",
+    "https://www.google.com/maps?q=Marcina%20Dragana%2020C%2F28%2C%2080-809%20Gda%C5%84sk&output=embed",
   socialLinks: [
     {
       label: "Google Maps",
-      url: "https://www.google.com/maps/place/odAdoZ+-+Remonty+PRUSZCZ+GDA%C5%83SKI+Remont+Mieszkania+Domu,+Malowanie+Mieszkania+Domu,+Uk%C5%82adanie+P%C5%82ytek+Paneli/@54.2594494,18.633239,17z"
+      url: googleMapsLink
     }
   ],
   ctaLinks: {
     quote: "#wycena",
-    phone: "tel:+48507899942",
-    email: "mailto:kontakt@odadoz.pl?subject=Pro%C5%9Bba%20o%20bezp%C5%82atn%C4%85%20wycen%C4%99%20remontu"
+    phone: "tel:+48883703786",
+    email: googleMapsLink
   },
   pricing: {
     note: {
-      pl: "Wycena zależy od zakresu prac, metrażu, standardu materiałów i terminu realizacji. Oględziny oraz wstępna konsultacja są bezpłatne.",
-      en: "Pricing depends on scope, area, material standard and schedule. The initial consultation and site visit are free."
+      pl: "Wycena zależy od zakresu prac, metrażu, stanu technicznego lokalu, wybranych materiałów i terminu realizacji. Najlepiej zacząć od krótkiej rozmowy telefonicznej.",
+      en: "Pricing depends on scope, area, technical condition, chosen materials and schedule. The best first step is a short phone call."
     },
     items: [
       {
-        label: { pl: "Wstępna konsultacja", en: "Initial consultation" },
-        value: { pl: "bezpłatnie", en: "free" }
-      },
-      {
-        label: { pl: "Wycena online", en: "Online estimate" },
+        label: { pl: "Konsultacja telefoniczna", en: "Phone consultation" },
         value: { pl: "dostępna", en: "available" }
       },
       {
-        label: { pl: "Kosztorys", en: "Cost estimate" },
-        value: { pl: "po oględzinach", en: "after site visit" }
+        label: { pl: "Wycena", en: "Estimate" },
+        value: { pl: "po ustaleniu zakresu", en: "after scope review" }
+      },
+      {
+        label: { pl: "Realizacja", en: "Execution" },
+        value: { pl: "termin do uzgodnienia", en: "schedule by agreement" }
       }
     ]
   },
   certifications: [
     {
-      pl: "Doświadczona ekipa remontowo-budowlana",
-      en: "Experienced renovation and construction team"
+      pl: "Generalny wykonawca usług remontowych",
+      en: "General contractor for renovation services"
     },
     {
-      pl: "Prace realizowane zgodnie z ustalonym zakresem",
-      en: "Work delivered according to agreed scope"
+      pl: "Prace remontowe i wykończeniowe w mieszkaniach, domach i lokalach",
+      en: "Renovation and finishing work for apartments, houses and premises"
     }
   ],
   guarantees: [
     {
-      pl: "Gwarancja na wykonane prace",
-      en: "Warranty on completed work"
+      pl: "Jasne ustalenie zakresu prac przed rozpoczęciem",
+      en: "Clear scope agreed before work begins"
     },
     {
-      pl: "Transparentna wycena przed rozpoczęciem",
-      en: "Transparent estimate before work begins"
+      pl: "Dbałość o detale i estetyczne wykończenie",
+      en: "Attention to detail and neat finishing"
     },
     {
-      pl: "Dbałość o czystość i zabezpieczenie wnętrz",
-      en: "Clean job site and protected interiors"
+      pl: "Porządek i zabezpieczenie remontowanych pomieszczeń",
+      en: "Clean work site and protected rooms"
     }
   ],
   heroImage: {
     src: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1800&q=82",
     alt: {
-      pl: "Profesjonalna ekipa podczas prac remontowych",
-      en: "Professional team working on a renovation project"
+      pl: "Prace remontowe prowadzone przez wykonawcę wnętrz",
+      en: "Renovation work carried out by an interior contractor"
     }
   },
   aboutImage: {
     src: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=82",
     alt: {
-      pl: "Nowoczesne wykończone wnętrze domu",
-      en: "Modern finished home interior"
+      pl: "Nowoczesne wnętrze po remoncie",
+      en: "Modern interior after renovation"
     }
   },
   services: [
@@ -282,32 +283,32 @@ export const company: CompanyData = {
       icon: "Home",
       name: { pl: "Remont mieszkania", en: "Apartment renovation" },
       description: {
-        pl: "Kompleksowe odświeżenie lub generalny remont mieszkań, od przygotowania powierzchni po finalne wykończenie.",
-        en: "Complete refreshes and full apartment renovations, from surface preparation to final finishing."
+        pl: "Od odświeżenia wnętrza po generalny remont mieszkania z przygotowaniem powierzchni i finalnym wykończeniem.",
+        en: "From interior refreshes to full apartment renovations with surface preparation and final finishing."
       }
     },
     {
       icon: "Building2",
       name: { pl: "Remont domu", en: "House renovation" },
       description: {
-        pl: "Prace remontowe dla domów jednorodzinnych, modernizacje pomieszczeń i przygotowanie wnętrz do użytkowania.",
-        en: "Renovation work for houses, room upgrades and interiors prepared for everyday use."
+        pl: "Modernizacja pomieszczeń w domach jednorodzinnych oraz przygotowanie wnętrz do wygodnego użytkowania.",
+        en: "Room upgrades in houses and interiors prepared for comfortable everyday use."
       }
     },
     {
       icon: "Sparkles",
       name: { pl: "Wykończenia wnętrz", en: "Interior finishing" },
       description: {
-        pl: "Estetyczne wykończenia pod klucz z naciskiem na trwałość, funkcjonalność i spójny efekt.",
-        en: "Turnkey finishing focused on durability, function and a cohesive result."
+        pl: "Kompleksowe wykończenia pod klucz z naciskiem na funkcjonalność, trwałość i spójny efekt wizualny.",
+        en: "Complete turnkey finishing focused on function, durability and a cohesive visual result."
       }
     },
     {
       icon: "PaintRoller",
       name: { pl: "Malowanie", en: "Painting" },
       description: {
-        pl: "Malowanie mieszkań i domów, zabezpieczenie powierzchni, przygotowanie ścian i dokładne wykończenie.",
-        en: "Interior painting for apartments and houses with careful surface protection and wall preparation."
+        pl: "Malowanie ścian i sufitów, zabezpieczenie powierzchni, przygotowanie podłoża oraz estetyczne wykończenie.",
+        en: "Painting walls and ceilings, protecting surfaces, preparing substrates and delivering a clean finish."
       }
     },
     {
@@ -320,10 +321,10 @@ export const company: CompanyData = {
     },
     {
       icon: "Ruler",
-      name: { pl: "Układanie paneli", en: "Flooring installation" },
+      name: { pl: "Podłogi i panele", en: "Floors and panels" },
       description: {
-        pl: "Montaż paneli, listew i wykończeń podłogowych z właściwym przygotowaniem podłoża.",
-        en: "Laminate and floor installation with trims and proper subfloor preparation."
+        pl: "Montaż paneli, listew i wykończeń podłogowych z odpowiednim przygotowaniem podłoża.",
+        en: "Panel, trim and floor finish installation with proper subfloor preparation."
       }
     },
     {
@@ -338,16 +339,16 @@ export const company: CompanyData = {
       icon: "Bath",
       name: { pl: "Remont łazienki", en: "Bathroom renovation" },
       description: {
-        pl: "Remonty łazienek obejmujące płytki, przygotowanie podłoża, montaż elementów i wykończenie detali.",
-        en: "Bathroom renovations covering tiles, substrate preparation, fixture installation and details."
+        pl: "Remont łazienek obejmujący przygotowanie podłoża, płytki, montaż elementów i wykończenie detali.",
+        en: "Bathroom renovation covering substrate preparation, tiles, fixture installation and details."
       }
     },
     {
       icon: "Wrench",
       name: { pl: "Remont kuchni", en: "Kitchen renovation" },
       description: {
-        pl: "Modernizacja kuchni, przygotowanie ścian i podłóg, płytki, malowanie oraz prace wykończeniowe.",
-        en: "Kitchen upgrades, wall and floor preparation, tiling, painting and finishing work."
+        pl: "Przygotowanie ścian i podłóg, płytki, malowanie oraz prace wykończeniowe przy modernizacji kuchni.",
+        en: "Wall and floor preparation, tiling, painting and finishing work for kitchen upgrades."
       }
     },
     {
@@ -362,7 +363,7 @@ export const company: CompanyData = {
       icon: "Hammer",
       name: { pl: "Prace rozbiórkowe", en: "Demolition work" },
       description: {
-        pl: "Demontaże, skuwanie starych okładzin i przygotowanie pomieszczeń do właściwego remontu.",
+        pl: "Demontaże, usuwanie starych okładzin i przygotowanie pomieszczeń do właściwego remontu.",
         en: "Dismantling, removing old finishes and preparing rooms for renovation."
       }
     },
@@ -370,8 +371,8 @@ export const company: CompanyData = {
       icon: "CheckCircle2",
       name: { pl: "Remont pod klucz", en: "Turnkey renovation" },
       description: {
-        pl: "Koordynacja zakresu prac od pierwszej konsultacji po końcowy odbiór gotowej przestrzeni.",
-        en: "Coordinated renovation from the first consultation to final handover."
+        pl: "Koordynacja prac od pierwszych ustaleń po końcowy odbiór gotowej przestrzeni.",
+        en: "Coordinated work from first arrangements to final handover of the finished space."
       }
     }
   ],
@@ -379,86 +380,86 @@ export const company: CompanyData = {
     {
       title: { pl: "Kontakt", en: "Contact" },
       description: {
-        pl: "Opowiedz nam o mieszkaniu, domu lub lokalu oraz planowanym zakresie prac.",
-        en: "Tell us about the property and the renovation scope you have in mind."
+        pl: "Zadzwoń i opowiedz o lokalu oraz planowanym zakresie prac.",
+        en: "Call and describe the property and planned scope of work."
       }
     },
     {
-      title: { pl: "Konsultacja", en: "Consultation" },
+      title: { pl: "Zakres", en: "Scope" },
       description: {
-        pl: "Umawiamy oględziny, omawiamy potrzeby, materiały i oczekiwany termin.",
-        en: "We schedule a site visit and discuss needs, materials and timing."
+        pl: "Ustalamy potrzeby, materiały, standard wykończenia i możliwy termin.",
+        en: "We agree on needs, materials, finish standard and possible timing."
       }
     },
     {
-      title: { pl: "Wycena", en: "Quote" },
+      title: { pl: "Wycena", en: "Estimate" },
       description: {
-        pl: "Przygotowujemy przejrzystą wycenę oraz zakres prac do akceptacji.",
-        en: "We prepare a clear estimate and scope of work for approval."
+        pl: "Przygotowujemy wycenę dopasowaną do realnego zakresu robót.",
+        en: "We prepare an estimate matched to the actual scope of work."
       }
     },
     {
-      title: { pl: "Realizacja", en: "Work execution" },
+      title: { pl: "Realizacja", en: "Execution" },
       description: {
-        pl: "Wykonujemy prace zgodnie z ustaleniami, pilnując jakości, porządku i komunikacji.",
-        en: "We carry out the work as agreed, keeping quality, cleanliness and communication in focus."
+        pl: "Wykonujemy prace zgodnie z ustaleniami, dbając o jakość i porządek.",
+        en: "We carry out the work as agreed, keeping quality and order in focus."
       }
     },
     {
       title: { pl: "Odbiór", en: "Final inspection" },
       description: {
-        pl: "Sprawdzamy detale, porządkujemy miejsce pracy i przekazujemy gotową przestrzeń.",
-        en: "We check details, clean the site and hand over the finished space."
+        pl: "Sprawdzamy detale i przekazujemy gotową przestrzeń do użytkowania.",
+        en: "We check the details and hand over the finished space for use."
       }
     }
   ],
   advantages: [
     {
       icon: "ShieldCheck",
-      title: { pl: "Solidna realizacja", en: "Reliable delivery" },
+      title: { pl: "Rzetelna realizacja", en: "Reliable delivery" },
       description: {
-        pl: "Prace prowadzone według uzgodnionego zakresu i standardu wykonania.",
-        en: "Work completed to the agreed scope and quality standard."
+        pl: "Prace prowadzone zgodnie z ustalonym zakresem i oczekiwanym standardem.",
+        en: "Work completed according to the agreed scope and expected standard."
       }
     },
     {
       icon: "CheckCircle2",
-      title: { pl: "Transparentna wycena", en: "Transparent pricing" },
+      title: { pl: "Przejrzyste ustalenia", en: "Clear arrangements" },
       description: {
-        pl: "Wiesz, za co płacisz, zanim rozpoczniemy remont.",
-        en: "You know what you are paying for before work begins."
+        pl: "Zakres i warunki współpracy omawiamy przed rozpoczęciem remontu.",
+        en: "The scope and cooperation terms are discussed before renovation starts."
       }
     },
     {
       icon: "Layers3",
-      title: { pl: "Dobre materiały", en: "Quality materials" },
+      title: { pl: "Praktyczne doradztwo", en: "Practical advice" },
       description: {
-        pl: "Doradzamy rozwiązania dopasowane do budżetu i sposobu użytkowania wnętrza.",
-        en: "We advise on solutions matched to budget and everyday use."
+        pl: "Pomagamy dobrać rozwiązania dopasowane do budżetu i codziennego użytkowania.",
+        en: "We help choose solutions matched to budget and everyday use."
       }
     },
     {
       icon: "Ruler",
-      title: { pl: "Dbałość o detale", en: "Attention to detail" },
+      title: { pl: "Dokładność", en: "Precision" },
       description: {
-        pl: "Estetyczne wykończenia, równe linie i staranne przygotowanie powierzchni.",
-        en: "Neat finishes, straight lines and careful surface preparation."
+        pl: "Dbamy o równe linie, estetyczne detale i poprawne przygotowanie podłoża.",
+        en: "We care about straight lines, neat details and proper substrate preparation."
       }
     },
     {
       icon: "ShieldCheck",
-      title: { pl: "Gwarancja", en: "Warranty" },
+      title: { pl: "Odpowiedzialność", en: "Responsibility" },
       description: {
-        pl: "Wykonane prace objęte są ustaloną gwarancją.",
-        en: "Completed work is covered by an agreed warranty."
+        pl: "Każdy etap prac jest realizowany z myślą o trwałości i bezpieczeństwie użytkowania.",
+        en: "Every stage is carried out with durability and safe use in mind."
       }
     },
     {
       icon: "PaintRoller",
-      title: { pl: "Czystość pracy", en: "Clean work site" },
+      title: { pl: "Czyste miejsce pracy", en: "Clean work site" },
       description: {
-        pl: "Zabezpieczamy wnętrza i dbamy o porządek na każdym etapie.",
-        en: "We protect interiors and keep the site orderly at every stage."
+        pl: "Zabezpieczamy wnętrza i dbamy o porządek podczas prac remontowych.",
+        en: "We protect interiors and keep the site orderly during renovation work."
       }
     }
   ],
@@ -466,25 +467,25 @@ export const company: CompanyData = {
     {
       src: "https://images.unsplash.com/photo-1556912173-3bb406ef7e77?auto=format&fit=crop&w=1100&q=80",
       category: { pl: "Kuchnie", en: "Kitchens" },
-      title: { pl: "Nowoczesna kuchnia po remoncie", en: "Modern renovated kitchen" },
+      title: { pl: "Kuchnia po modernizacji", en: "Kitchen after modernization" },
       alt: { pl: "Jasna kuchnia po remoncie", en: "Bright kitchen after renovation" }
     },
     {
       src: "https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=1100&q=80",
       category: { pl: "Łazienki", en: "Bathrooms" },
-      title: { pl: "Łazienka z precyzyjnie ułożonymi płytkami", en: "Bathroom with precise tile work" },
+      title: { pl: "Łazienka z nowym wykończeniem", en: "Bathroom with new finishing" },
       alt: { pl: "Wyremontowana łazienka", en: "Renovated bathroom" }
     },
     {
       src: "https://images.unsplash.com/photo-1600210492493-0946911123ea?auto=format&fit=crop&w=1100&q=80",
-      category: { pl: "Salony", en: "Living rooms" },
-      title: { pl: "Salon gotowy do zamieszkania", en: "Move-in ready living room" },
+      category: { pl: "Wnętrza", en: "Interiors" },
+      title: { pl: "Gotowe wnętrze mieszkania", en: "Finished apartment interior" },
       alt: { pl: "Elegancki salon po wykończeniu", en: "Elegant finished living room" }
     },
     {
       src: "https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=1100&q=80",
       category: { pl: "Podłogi", en: "Flooring" },
-      title: { pl: "Ciepłe wykończenie podłogi", en: "Warm flooring finish" },
+      title: { pl: "Estetyczne wykończenie podłogi", en: "Neat flooring finish" },
       alt: { pl: "Nowa podłoga w mieszkaniu", en: "New apartment flooring" }
     },
     {
@@ -508,77 +509,52 @@ export const company: CompanyData = {
       after: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=900&q=78"
     }
   ],
-  reviews: [
-    {
-      customerName: "Magdalena Syryca",
-      rating: 5,
-      text: {
-        pl: "Z całego serca polecam firmę od A do Z! Remont naszego domu był naprawdę gruntowny. Na początku budynek ciężko było nazwać domem, wymagał totalnego remontu i pełnego wykończenia. Ciężko było mi uwierzyć, gdy Olek powiedział, że zajmie to tylko 3 miesiące - a jednak udało im się to bez żadnego problemu. Olek to prawdziwy fachowiec – pomocny, zaangażowany i zawsze służący dobrą radą. Przez cały proces remontu nie było ani jednej rzeczy, której Olek by nie potrafił załatwić. Cała ekipa pracowała solidnie, dokładnie i z ogromną dbałością o szczegóły. Jeden z pracowników Olka- Pan Mirek to anioł, a nie człowiek. Ogromnie się cieszymy, że mieliśmy okazję go poznać i współpracować. Współpraca z całą ekipą przebiegała sprawnie i bezproblemowo, a efekt końcowy przeszedł nasze oczekiwania. Jesteśmy bardzo zadowoleni i z czystym sumieniem polecamy tę firmę każdemu, kto szuka rzetelnych wykonawców!",
-        en: "I wholeheartedly recommend this company from A to Z! The renovation of our house was truly extensive. At the beginning, it was hard to even call the building a home—it required a complete renovation and full finishing work. I found it difficult to believe when Olek said it would take only three months, but they managed to do it without any problems. Olek is a true professional—helpful, dedicated, and always ready with good advice. Throughout the entire renovation process, there wasn’t a single issue that Olek couldn’t handle. The whole team worked diligently, accurately, and with great attention to detail. One of Olek’s employees, Mr. Mirek, is an angel rather than a man. We are incredibly happy that we had the opportunity to meet him and work with him. Working with the entire team was smooth and hassle-free, and the final result exceeded our expectations. We are extremely satisfied and can wholeheartedly recommend this company to anyone looking for reliable and trustworthy contractors!"
-      }
-    },
-    {
-      customerName: "Jagoda Goll",
-      rating: 5,
-      text: {
-       pl: "Pan Olek w kryzysowej sytuacji (po porzuceniu robót przez poprzedniego wykonawcę) pomógł nam ze swoją ekpią z dnia na dzień. Ze względu na napięte terminy potrzebowaliśmy poprawek glazurniczych po poprzednim wykonawcy, położenia podłóg, naprawienia szkód po poprzednim wykonawcy oraz całego białego montażu w ciągu 4 dni, wliczając w to niedzielę. Pan Olek zgodził się pomóc w takich okolicznościach mimo swoich innych zobowiązań. Cała ekipa jest w pełni profesjonalna, dokładna w każdym calu i na każdą prośbę lub uwagę odpowiada \"da się\", co jest rzadko spotykane w tej branży. Dzięki Panu Olkowi i jego pracownikom udało nam się skończyć remont w terminie, uzyskać super efekt mimo rażących błędów poprzednich \"fachowców\", a w dodatku wszystko było w świetnej atmosferze. Naprawdę gorąco polecam i raz jeszcze OGROMNIE DZIĘKUJĘ!",
-        en: "Mr. Olek helped us in a crisis situation (after the previous contractor abandoned the project) with his team virtually overnight. Due to tight deadlines, we needed tilework corrections after the previous contractor, flooring installation, repairs of the damage left behind, and the complete installation of all bathroom and sanitary fixtures within 4 days, including Sunday. Mr. Olek agreed to help despite his other commitments. The entire team is fully professional, meticulous in every detail, and responds to every request or comment with “it can be done,” which is rare in this industry. Thanks to Mr. Olek and his employees, we managed to finish the renovation on time and achieve an excellent result despite the glaring mistakes made by the previous “professionals.” On top of that, everything was done in a great atmosphere. I truly and wholeheartedly recommend them, and once again, a HUGE THANK YOU!"
-      }
-    },
-    {
-      customerName: "Aleksandra Myslak",
-      rating: 5,
-      text: {
-        pl: "Firma godna polecenia. Wysoka jakość , terminowość , profesjonalne wykonanie i kontakt. Dodatkowy atut to punktualność i zostawianie po sobie porządku.  Polecam",
-        en: "A company well worth recommending. High quality, timeliness, professional workmanship, and excellent communication. An additional advantage is their punctuality and the fact that they always leave the workspace clean and tidy after completing the job. I highly recommend them."
-      }
-    }
-  ],
+  reviews: [],
   faqs: [
     {
-      question: { pl: "Ile kosztuje remont mieszkania?", en: "How much does an apartment renovation cost?" },
+      question: { pl: "Jak umówić wycenę remontu?", en: "How can I arrange a renovation estimate?" },
       answer: {
-        pl: "Koszt zależy od metrażu, zakresu prac, standardu materiałów i stanu technicznego lokalu. Najlepiej zacząć od bezpłatnej konsultacji i oględzin.",
-        en: "The price depends on area, scope, material standard and the condition of the property. The best first step is a free consultation and site visit."
+        pl: "Najprościej zadzwonić pod numer podany w profilu firmy. Po krótkiej rozmowie można ustalić zakres prac i dalsze kroki.",
+        en: "The simplest way is to call the number listed on the company profile. After a short conversation, the scope and next steps can be agreed."
       }
     },
     {
-      question: { pl: "Jak długo trwa remont?", en: "How long does a renovation take?" },
+      question: { pl: "W jakim obszarze działa firma?", en: "What area does the company serve?" },
       answer: {
-        pl: "Czas realizacji ustalamy po poznaniu zakresu prac. Odświeżenie może zająć kilka dni, a kompleksowy remont kilka tygodni.",
-        en: "Timing is agreed after reviewing the scope. A refresh may take a few days, while a full renovation can take several weeks."
+        pl: "Firma działa w Gdańsku oraz w okolicach Trójmiasta i województwa pomorskiego.",
+        en: "The company works in Gdańsk and nearby areas across the Tri-City and Pomeranian region."
       }
     },
     {
-      question: { pl: "Czy pomagacie dobrać materiały?", en: "Can you help choose materials?" },
+      question: { pl: "Jakie prace remontowe można zlecić?", en: "What renovation work can be ordered?" },
       answer: {
-        pl: "Tak. Doradzamy materiały dopasowane do budżetu, stylu wnętrza i sposobu użytkowania pomieszczeń.",
-        en: "Yes. We advise on materials matched to budget, interior style and how the rooms will be used."
+        pl: "Zakres obejmuje między innymi malowanie, płytki, podłogi, zabudowy GK, remonty łazienek i kuchni oraz kompleksowe wykończenia wnętrz.",
+        en: "The scope includes painting, tiling, floors, drywall, bathroom and kitchen renovations, and complete interior finishing."
       }
     },
     {
-      question: { pl: "Czy prace są objęte gwarancją?", en: "Is the work guaranteed?" },
+      question: { pl: "Czy firma wykonuje remonty pod klucz?", en: "Does the company handle turnkey renovations?" },
       answer: {
-        pl: "Tak, wykonane prace obejmujemy ustaloną gwarancją. Szczegóły potwierdzamy przed rozpoczęciem realizacji.",
-        en: "Yes, completed work is covered by an agreed warranty. Details are confirmed before the project starts."
+        pl: "Tak, zakres może obejmować skoordynowane prace od przygotowania pomieszczeń po końcowe wykończenie.",
+        en: "Yes, the scope can include coordinated work from room preparation through final finishing."
       }
     },
     {
-      question: { pl: "Czy mogę otrzymać bezpłatną wycenę?", en: "Can I get a free quote?" },
+      question: { pl: "Od czego zależy cena remontu?", en: "What affects renovation pricing?" },
       answer: {
-        pl: "Tak. Skontaktuj się telefonicznie lub mailowo, opisz zakres prac i umówimy dogodny termin konsultacji.",
-        en: "Yes. Contact us by phone or email, describe the scope and we will arrange a convenient consultation."
+        pl: "Cena zależy od metrażu, zakresu prac, stanu technicznego lokalu, rodzaju materiałów i terminu realizacji.",
+        en: "The price depends on area, scope, technical condition, materials and schedule."
       }
     }
   ],
   seo: {
     title: {
-      pl: "odAdoZ - Remonty Pruszcz Gdański | Remont mieszkania i domu",
-      en: "odAdoZ - Renovations Pruszcz Gdański | Apartment and house renovation"
+      pl: "Mykhailo Lekh Usługi Remontowe | Remonty Gdańsk",
+      en: "Mykhailo Lekh Usługi Remontowe | Renovations Gdańsk"
     },
     description: {
-      pl: "Profesjonalne remonty mieszkań i domów w Pruszczu Gdańskim. Malowanie, płytki, panele, łazienki, kuchnie i wykończenia pod klucz. Bezpłatna wycena.",
-      en: "Professional apartment and house renovations in Pruszcz Gdański. Painting, tiles, flooring, bathrooms, kitchens and turnkey finishing. Free quote."
+      pl: "Mykhailo Lekh Usługi Remontowe w Gdańsku: remonty mieszkań, domów i lokali, malowanie, płytki, podłogi, łazienki, kuchnie oraz wykończenia wnętrz.",
+      en: "Mykhailo Lekh Usługi Remontowe in Gdańsk: renovations for apartments, houses and premises, painting, tiles, floors, bathrooms, kitchens and interior finishing."
     },
     ogImage:
       "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=82"
